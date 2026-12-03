@@ -9,6 +9,11 @@
       "atajo": "estudiante",
       "destino": "https://colegiomarinadechile.github.io/FICHASESTUDIANTES/",
       "nota": "Fichas de estudiantes"
+    },
+    {
+      "atajo": "profesor",
+      "destino": "https://formidxble.github.io/banco-material-docente/",
+      "nota": "Banco de material docente"
     }
   ]
 }
