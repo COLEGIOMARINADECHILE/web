@@ -18,6 +18,10 @@
     {
       "atajo": "tv",
       "destino": "https://colegiomarinadechile.github.io/tv/familias.html"
+    },
+    {
+      "atajo": "simce",
+      "destino": "formidxble.github.io/trayectorias-simce"
     }
   ]
 }
