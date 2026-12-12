@@ -8,7 +8,7 @@ import { url, esExterno, fechaLarga, CATEGORIAS, idDe, normalizarAtajo } from '.
 import { redirecciones } from '../data/redirecciones.json';
 
 export async function getStaticPaths() {
-  // Los enlaces permanentes («5. Enlaces permanentes» en el CMS) tienen prioridad sobre páginas con el mismo nombre.
+  // Los enlaces permanentes («7. Enlaces permanentes» en el CMS) tienen prioridad sobre páginas con el mismo nombre.
   const atajos = new Set((redirecciones as { atajo: string; destino: string }[]).filter((r) => r.destino?.trim()).map((r) => normalizarAtajo(r.atajo)));
   const noticias = await getCollection('noticias', (n) => !n.data.borrador && !atajos.has(n.id));
   const paginas = await getCollection('paginas', (p) => !atajos.has(p.id));

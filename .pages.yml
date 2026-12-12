@@ -5,29 +5,41 @@ media:
   output: /uploads
 
 content:
-  # 1. Páginas del sitio
-  - name: paginas
-    label: "1. Páginas"
+  - name: noticias
+    label: "1. Noticias y circulares"
     type: collection
-    path: src/content/paginas
+    path: src/content/noticias
     filename: "{primary}.md"
-    description: "Las páginas del colegio. Para que aparezcan en el menú, agrégalas en «4. Sitio: menú, pie y datos»."
     view:
       primary: titulo
-      fields: [titulo]
+      fields: [titulo, fecha, categoria]
+      sort: [fecha, titulo]
+      default:
+        sort: fecha
+        order: desc
     fields:
       - { name: titulo, label: Título, type: string, required: true }
-      - { name: imagen, label: Imagen, type: image, description: "Se usa en el carrusel, en las tarjetas de la portada y al compartir en redes." }
-      - { name: resumen, label: Resumen, type: text, description: "Texto corto para el carrusel y para Google." }
-      - { name: reune, label: Reunir otras páginas (opcional), type: reference, options: { collection: paginas, search: titulo, value: "{name}", label: "{titulo}", multiple: true }, description: "Muestra estas páginas completas, una tras otra, debajo del contenido. Ej.: Reglamentos y protocolos." }
+      - { name: fecha, label: Fecha, type: date, required: true }
+      - name: categoria
+        label: Categoría
+        type: select
+        default: noticias
+        options:
+          values:
+            - { value: noticias, label: Noticias }
+            - { value: informacion, label: Información }
+            - { value: circulares, label: Circulares }
+      - { name: imagen, label: Imagen principal, type: image, description: "Se muestra en la lista de noticias y, si la eliges, en el carrusel." }
+      - { name: documento, label: Documento PDF, type: file, description: "Para circulares: el PDF se muestra en la página con un botón de descarga." }
+      - { name: resumen, label: Resumen, type: text, description: "Texto corto para la lista de noticias y el carrusel." }
+      - { name: borrador, label: Borrador (no publicar todavía), type: boolean, default: false }
       - { name: body, label: Contenido, type: rich-text }
 
-  # 2. Portada
   - name: portada
     label: "2. Portada"
     type: file
     path: src/data/portada.json
-    description: "Qué se muestra en la portada: carrusel, tarjetas, próxima actividad, agenda y publicaciones de Instagram."
+    description: "El carrusel y las tarjetas bajo el carrusel."
     fields:
       - name: carrusel
         label: Carrusel (en este orden)
@@ -62,6 +74,13 @@ content:
           - { name: enlace, label: "Dirección (si elegiste «Un enlace»)", type: string, description: "Ej. /noticias/ o https://www.sistemadeadmisionescolar.cl" }
           - { name: titulo, label: Título (opcional), type: string, description: "Para cambiar el texto de la tarjeta. Obligatorio si es un enlace." }
           - { name: imagen, label: Imagen (opcional), type: image, description: "Para cambiar la imagen. Las circulares sin imagen muestran una hoja amarilla con su número." }
+
+  - name: actividades
+    label: "3. Próximas actividades"
+    type: file
+    path: src/data/actividades.json
+    description: "La actividad destacada (bloque «Próxima actividad») y la agenda del bloque «Esta semana». Actualizar 1 vez a la semana."
+    fields:
       - name: proximaActividad
         label: Próxima actividad (actualizar 1 vez a la semana)
         type: object
@@ -81,46 +100,37 @@ content:
         fields:
           - { name: fecha, label: Fecha, type: date, required: true }
           - { name: titulo, label: Actividad, type: string, required: true }
-      - name: instagram
+
+  - name: instagram
+    label: "4. Instagram"
+    type: file
+    path: src/data/instagram.json
+    description: "Publicaciones que se muestran en «Últimas actividades», mezcladas por fecha con las noticias."
+    fields:
+      - name: publicaciones
         label: Publicaciones de Instagram (Últimas actividades)
         type: string
         list: true
         description: "Copia el enlace de cada publicación (ej. https://www.instagram.com/p/XXXX/). Se mezclan con las noticias por fecha."
 
-  # 3. Noticias y circulares
-  - name: noticias
-    label: "3. Noticias y circulares"
+  - name: paginas
+    label: "5. Páginas"
     type: collection
-    path: src/content/noticias
+    path: src/content/paginas
     filename: "{primary}.md"
+    description: "Las páginas del colegio. Para que aparezcan en el menú, agrégalas en «6. Sitio: menú, pie y datos»."
     view:
       primary: titulo
-      fields: [titulo, fecha, categoria]
-      sort: [fecha, titulo]
-      default:
-        sort: fecha
-        order: desc
+      fields: [titulo]
     fields:
       - { name: titulo, label: Título, type: string, required: true }
-      - { name: fecha, label: Fecha, type: date, required: true }
-      - name: categoria
-        label: Categoría
-        type: select
-        default: noticias
-        options:
-          values:
-            - { value: noticias, label: Noticias }
-            - { value: informacion, label: Información }
-            - { value: circulares, label: Circulares }
-      - { name: imagen, label: Imagen principal, type: image, description: "Se muestra en la lista de noticias y, si la eliges, en el carrusel." }
-      - { name: documento, label: Documento PDF, type: file, description: "Para circulares: el PDF se muestra en la página con un botón de descarga." }
-      - { name: resumen, label: Resumen, type: text, description: "Texto corto para la lista de noticias y el carrusel." }
-      - { name: borrador, label: Borrador (no publicar todavía), type: boolean, default: false }
+      - { name: imagen, label: Imagen, type: image, description: "Se usa en el carrusel, en las tarjetas de la portada y al compartir en redes." }
+      - { name: resumen, label: Resumen, type: text, description: "Texto corto para el carrusel y para Google." }
+      - { name: reune, label: Reunir otras páginas (opcional), type: reference, options: { collection: paginas, search: titulo, value: "{name}", label: "{titulo}", multiple: true }, description: "Muestra estas páginas completas, una tras otra, debajo del contenido. Ej.: Reglamentos y protocolos." }
       - { name: body, label: Contenido, type: rich-text }
 
-  # 4. Datos del colegio, menú y pie de página
   - name: sitio
-    label: "4. Sitio: menú, pie y datos"
+    label: "6. Sitio: menú, pie y datos"
     type: file
     path: src/data/sitio.json
     fields:
@@ -176,9 +186,8 @@ content:
         fields:
           - { name: usuario, label: Usuario (sin @), type: string }
 
-  # 5. Enlaces permanentes (atajos)
   - name: redirecciones
-    label: "5. Enlaces permanentes"
+    label: "7. Enlaces permanentes"
     type: file
     path: src/data/redirecciones.json
     description: "Direcciones cortas que llevan a otra página. Ej.: atajo «sae» → colegiomarinadechile.cl/sae abre el Sistema de Admisión Escolar. Si el atajo coincide con una página del sitio, el atajo tiene prioridad."

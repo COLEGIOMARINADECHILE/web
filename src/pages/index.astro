@@ -2,10 +2,11 @@
 import Base from '../layouts/Base.astro';
 import Icono from '../components/Iconos.astro';
 import portada from '../data/portada.json';
+import { proximaActividad } from '../data/actividades.json';
 import { getEntry } from 'astro:content';
 import { url, idDe, esExterno, numeroCircular, temaCircular } from '../lib/util';
 
-// Todo lo de la portada se elige en Pages CMS, en «Portada» (src/data/portada.json).
+// Carrusel y tarjetas se eligen en Pages CMS, en «2. Portada» (src/data/portada.json).
 type Ref = { tipo?: string; pagina?: string | null; noticia?: string | null };
 
 // Carrusel: páginas y noticias en el orden elegido.
@@ -21,7 +22,7 @@ const destacadas = (await Promise.all((portada.carrusel as Ref[]).map(async (r) 
 // El título y la imagen se pueden cambiar en cada tarjeta.
 type TarjetaCMS = Ref & { titulo?: string | null; enlace?: string | null; imagen?: string | null };
 type Acceso = { titulo: string; imagen?: string | null; enlace: string; etiqueta: string; circular?: string; externo?: boolean };
-const evento = portada.proximaActividad;
+const evento = proximaActividad;
 const resolver = async (t: TarjetaCMS): Promise<Acceso | null> => {
   let base: Acceso | null = null;
   if (t.tipo === 'evento') {

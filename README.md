@@ -9,13 +9,14 @@ mismo diseño y mismas direcciones (por ejemplo `/admision/`, `/pise/`, `/catego
 1. Entra a **https://app.pagescms.org** y presiona *Sign in with GitHub*.
 2. Elige el repositorio **colegiomarinadechile/web**.
 3. En el menú de la izquierda verás:
-   - **Noticias y circulares**: crear una noticia, una circular (con su PDF) o un aviso.
-     Marca *Destacar en el carrusel* para que aparezca arriba en la portada.
-   - **Páginas**: PEI, Reglamento Interno, Admisión, etc.
-   - **Próximas actividades**: la agenda de la portada (las fechas pasadas se ocultan solas).
-   - **Portada y datos del colegio**: las 3 tarjetas bajo el carrusel, publicaciones de Instagram,
-     redes sociales, dirección, teléfono y enlaces del pie de página.
-   - **Menú principal**: opciones y submenús.
+   1. **Noticias y circulares**: crear una noticia, una circular (con su PDF) o un aviso.
+   2. **Portada**: el carrusel y las tarjetas bajo el carrusel.
+   3. **Próximas actividades**: la actividad destacada y la agenda de «Esta semana»
+      (las fechas pasadas se ocultan solas).
+   4. **Instagram**: las publicaciones de «Últimas actividades».
+   5. **Páginas**: PEI, Admisión, planes, reglamentos, etc.
+   6. **Sitio: menú, pie y datos**: menú principal, pie de página, redes sociales y datos del colegio.
+   7. **Enlaces permanentes**: atajos como colegiomarinadechile.cl/gestion.
 4. Presiona **Save**. El sitio se actualiza solo en 1 a 2 minutos.
 
 Para que otra persona pueda editar, agrégala como colaboradora del repositorio en GitHub
