@@ -5,7 +5,12 @@
 // Demás páginas: agenda semanal, la última actividad y redes sociales.
 import sitio from '../data/sitio.json';
 import datosPortada from '../data/portada.json';
+import datosAgenda from '../data/agenda.json';
 const { actividades } = datosPortada;
+// Eventos marcados con «web = SI» en la planilla de gestión (scripts/sincronizar-agenda.mjs).
+type EventoPlanilla = { fecha: string; hora?: string; titulo: string; detalle?: string[] };
+const eventosPlanilla = datosAgenda.eventos as EventoPlanilla[];
+const hoy = new Intl.DateTimeFormat('sv-SE', { timeZone: 'America/Santiago' }).format(new Date());
 import Icono from './Iconos.astro';
 import TarjetaNoticia from './TarjetaNoticia.astro';
 import { url, esExterno, fechaLarga, noticiasOrdenadas, numeroCircular, temaCircular, type Noticia } from '../lib/util';
@@ -22,14 +27,31 @@ const circulares = noticias.filter((n) => n.data.categoria === 'circulares').sli
 const dias = new Intl.DateTimeFormat('es-CL', { weekday: 'long', timeZone: 'UTC' });
 const meses = new Intl.DateTimeFormat('es-CL', { month: 'short', timeZone: 'UTC' });
 const fechaEvento = new Intl.DateTimeFormat('es-CL', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
-const agenda = [...actividades]
-  .sort((a, b) => a.fecha.localeCompare(b.fecha))
+// Agenda: las actividades escritas en Pages CMS más las de la planilla, sin repetir.
+const vistas = new Set<string>();
+const agenda = [
+  ...actividades.map((a) => ({ fecha: a.fecha, titulo: a.titulo, hora: '' })),
+  ...eventosPlanilla.map((e) => ({ fecha: e.fecha, titulo: e.titulo, hora: e.hora ?? '' })),
+]
+  .filter((a) => {
+    const clave = `${a.fecha}|${a.titulo.toLowerCase()}`;
+    if (vistas.has(clave)) return false;
+    vistas.add(clave);
+    return true;
+  })
+  .sort((a, b) => a.fecha.localeCompare(b.fecha) || a.hora.localeCompare(b.hora))
   .map((a) => {
     const d = new Date(a.fecha + 'T00:00:00Z');
     return { ...a, dia: d.getUTCDate(), mes: meses.format(d).replace('.', ''), semana: dias.format(d) };
   });
 
-const evento = datosPortada.proximaActividad as { titulo: string; fecha?: string; hora?: string; lugar?: string; descripcion?: string; imagen?: string; enlace?: string };
+// Próxima actividad: la de Pages CMS si sigue vigente (o no tiene fecha); si ya pasó,
+// el próximo evento de la planilla.
+type Evento = { titulo: string; fecha?: string; hora?: string; lugar?: string; descripcion?: string; imagen?: string; enlace?: string; detalle?: string[] };
+const manual = datosPortada.proximaActividad as Evento;
+const manualVigente = !!manual.titulo && (!manual.fecha || manual.fecha >= hoy);
+const siguiente = eventosPlanilla.find((e) => e.fecha >= hoy);
+const evento: Evento = manualVigente || !siguiente ? manual : siguiente;
 const eventoFecha = evento.fecha ? fechaEvento.format(new Date(evento.fecha + 'T00:00:00Z')) : 'Fecha por confirmar';
 
 // La fecha de una publicación de Instagram viene dentro de su código (los primeros bits del ID son la hora).
@@ -79,6 +101,7 @@ const ext = (e: string) => (esExterno(e) ? { target: '_blank', rel: 'noopener' }
         <p class="evento-dato"><Icono nombre="calendario" tamano={17} /> <span class="evento-fecha">{eventoFecha}{evento.hora && ` · ${evento.hora}`}</span></p>
         {evento.lugar && <p class="evento-dato"><Icono nombre="ubicacion" tamano={17} /> {evento.lugar}</p>}
         {evento.descripcion && <p class="evento-texto">{evento.descripcion}</p>}
+        {!!evento.detalle?.length && <ul class="evento-detalle">{evento.detalle.map((l) => <li>{l}</li>)}</ul>}
       </div>
       {evento.enlace && <a class="enlace-flecha bloque-pie" href={url(evento.enlace)} {...ext(evento.enlace)}>Más información <Icono nombre="flecha" tamano={16} /></a>}
     </section>}
@@ -93,7 +116,7 @@ const ext = (e: string) => (esExterno(e) ? { target: '_blank', rel: 'noopener' }
           {agenda.map((a) => (
             <li data-fecha={a.fecha}>
               <span class="agenda-fecha"><b>{a.dia}</b>{a.mes}</span>
-              <span class="agenda-texto"><small>{a.semana}</small>{a.titulo}</span>
+              <span class="agenda-texto"><small>{a.semana}{a.hora && ` · ${a.hora}`}</small>{a.titulo}</span>
             </li>
           ))}
         </ol>

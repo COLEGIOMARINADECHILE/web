@@ -35,6 +35,21 @@ y en el proveedor del dominio apunta el DNS a GitHub Pages
 registros `A` a 185.199.108.153, 185.199.109.153, 185.199.110.153 y 185.199.111.153, y `CNAME` de `www` a
 `colegiomarinadechile.github.io`. Luego activa *Enforce HTTPS*.
 
+## Agenda automática desde la planilla de gestión
+
+Los eventos de la pestaña `02_Eventos_Calendario` de la planilla *Gestión-BD* que tienen **SI** en la columna
+`web` aparecen solos en «Esta semana» y en «Próxima actividad» (si la de Pages CMS ya pasó).
+
+- `integraciones/apps-script/EventosWeb.gs`: aplicación web de Apps Script que entrega **solo** esos eventos
+  (nunca el resto de la planilla). Las instrucciones de instalación están al inicio del archivo.
+- `scripts/sincronizar-agenda.mjs`: los descarga y escribe `src/data/agenda.json`.
+- `.github/workflows/deploy.yml`: ejecuta la sincronización en cada publicación, todos los días a las 06:12
+  (hora de Chile en verano) y cuando Apps Script llama a `publicarWeb()`. Si la planilla no responde, se
+  publica con la agenda anterior.
+
+Configuración en GitHub (*Settings → Secrets and variables → Actions*): secreto `EVENTOS_URL` con la URL
+`/exec` de la aplicación web. Para sincronizar a mano: *Actions → Publicar sitio → Run workflow*.
+
 ## Desarrollo
 
 ```sh
@@ -47,7 +62,7 @@ npm run build    # genera dist/
 |---|---|
 | `src/content/noticias/` | Noticias, circulares e información (Markdown) |
 | `src/content/paginas/` | Páginas del menú (Markdown) |
-| `src/data/*.json` | Menú, portada, redes y agenda |
+| `src/data/*.json` | Menú, portada, redes y agenda (`agenda.json` se genera desde la planilla) |
 | `public/uploads/` | Imágenes y PDFs (misma estructura que WordPress) |
 | `src/styles/sitio.css` | Diseño (colores del tema original) |
 | `scripts/migrar-wordpress.mjs` | Script usado para importar el contenido desde WordPress |

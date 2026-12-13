@@ -1,0 +1,44 @@
+{
+  "eventos": [
+    {
+      "fecha": "2026-12-15",
+      "hora": "",
+      "titulo": "Pasantía Electivo 3",
+      "detalle": []
+    },
+    {
+      "fecha": "2026-12-16",
+      "hora": "",
+      "titulo": "Pasantía electivo 2",
+      "detalle": []
+    },
+    {
+      "fecha": "2026-12-17",
+      "hora": "",
+      "titulo": "Actos de Premiación",
+      "detalle": [
+        "Enseñanza Media: 12:00 · Gimnasio Matriz",
+        "Primer Ciclo: 15:00 · Gimnasio Ciclo Menor",
+        "Segundo Ciclo: 17:00 · Biblioteca Matriz"
+      ]
+    },
+    {
+      "fecha": "2026-12-17",
+      "hora": "11:30",
+      "titulo": "Pasantía electivo 1",
+      "detalle": []
+    },
+    {
+      "fecha": "2026-12-18",
+      "hora": "09:45",
+      "titulo": "Ceremonia Transición NT2",
+      "detalle": []
+    },
+    {
+      "fecha": "2026-12-18",
+      "hora": "17:00",
+      "titulo": "Actividad de Transición 8° Básico",
+      "detalle": []
+    }
+  ]
+}

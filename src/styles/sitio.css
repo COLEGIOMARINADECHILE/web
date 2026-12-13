@@ -235,6 +235,8 @@ h1, h2, h3 { font-family: var(--titulos); line-height: 1.2; color: var(--azul); 
 .evento-dato .icono { color: var(--azul-medio); }
 .evento-fecha::first-letter { text-transform: uppercase; }
 .evento-texto { margin: 8px 0 0; font-size: 14.5px; }
+.evento-detalle { margin: 8px 0 0; padding-left: 18px; font-size: 14.5px; }
+.evento-detalle li + li { margin-top: 2px; }
 .ultimas { margin-top: 64px; }
 .ultimas-titulo { display: flex; align-items: baseline; flex-wrap: wrap; column-gap: 16px; }
 .ultimas-titulo .seccion-bajada { margin: 0; font-size: 16px; }

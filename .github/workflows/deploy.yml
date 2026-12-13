@@ -4,9 +4,16 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # Todos los días a las 06:12 de Chile en verano (09:12 UTC; 05:12 en horario de invierno),
+  # para traer la agenda de la planilla de gestión y renovar «Próxima actividad».
+  schedule:
+    - cron: '12 9 * * *'
+  # Publicar al instante desde Apps Script (publicarWeb() en integraciones/apps-script/EventosWeb.gs).
+  repository_dispatch:
+    types: [sincronizar]
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -26,6 +33,20 @@ jobs:
       - id: pages
         uses: actions/configure-pages@v5
       - run: npm ci
+      - name: Sincronizar agenda desde la planilla de gestión
+        run: node scripts/sincronizar-agenda.mjs
+        env:
+          EVENTOS_URL: ${{ secrets.EVENTOS_URL }}
+      - name: Guardar la agenda en el repositorio
+        run: |
+          git add src/data/agenda.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Actualiza la agenda desde la planilla de gestión'
+          # Si alguien guardó en Pages CMS mientras tanto, se integra primero. Si aun así falla,
+          # el sitio se publica igual con la agenda nueva y se reintenta en la próxima ejecución.
+          git pull --rebase origin main && git push origin HEAD:main || echo '::warning title=Agenda::No se pudo guardar agenda.json en main; se publica igual.'
       - run: npm run build
         env:
           ASTRO_SITE: ${{ steps.pages.outputs.origin }}

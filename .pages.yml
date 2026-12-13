@@ -63,7 +63,8 @@ content:
           - { name: titulo, label: Título (opcional), type: string, description: "Para cambiar el texto de la tarjeta. Obligatorio si es un enlace." }
           - { name: imagen, label: Imagen (opcional), type: image, description: "Para cambiar la imagen. Las circulares sin imagen muestran una hoja amarilla con su número." }
       - name: proximaActividad
-        label: Próxima actividad (actualizar 1 vez a la semana)
+        label: Próxima actividad (opcional)
+        description: "Si la fecha ya pasó, la portada muestra sola el próximo evento marcado con web = SI en la planilla de gestión. Úsalo para destacar algo con imagen o enlace."
         type: object
         fields:
           - { name: titulo, label: Título, type: string }
@@ -77,7 +78,7 @@ content:
         label: Esta semana (agenda de actividades)
         type: object
         list: true
-        description: "Las actividades con fecha pasada se ocultan solas. Se muestran las 4 siguientes."
+        description: "Los eventos marcados con web = SI en la planilla de gestión se agregan solos; aquí solo van actividades extra. Las de fecha pasada se ocultan solas y se muestran las 4 siguientes."
         fields:
           - { name: fecha, label: Fecha, type: date, required: true }
           - { name: titulo, label: Actividad, type: string, required: true }
