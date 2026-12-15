@@ -12,16 +12,12 @@
     },
     {
       "atajo": "profesor",
-      "destino": "https://formidxble.github.io/banco-material-docente/",
-      "nota": "Banco de material docente"
+      "destino": "https://formidxble.github.io/mch-material/",
+      "nota": "Material docente y trayectorias SIMCE (unificados)"
     },
     {
       "atajo": "tv",
       "destino": "https://colegiomarinadechile.github.io/tv/familias.html"
-    },
-    {
-      "atajo": "simce",
-      "destino": "https://formidxble.github.io/trayectorias-simce"
     }
   ]
 }
