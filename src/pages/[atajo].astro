@@ -6,8 +6,13 @@ import { redirecciones } from '../data/redirecciones.json';
 import { url, normalizarAtajo } from '../lib/util';
 
 export function getStaticPaths() {
+  // Si en el CMS se escribe «sitio.cl/algo» sin «https://», se agrega solo.
+  const completarDestino = (d?: string | null) => {
+    const t = (d ?? '').trim();
+    return /^[a-z0-9-]+(\.[a-z0-9-]+)+(\/\S*)?$/i.test(t) ? 'https://' + t : t;
+  };
   return (redirecciones as { atajo: string; destino: string }[])
-    .map((r) => ({ atajo: normalizarAtajo(r.atajo), destino: (r.destino ?? '').trim() }))
+    .map((r) => ({ atajo: normalizarAtajo(r.atajo), destino: completarDestino(r.destino) }))
     // Solo direcciones internas («/…») o web («https://…», «http://…»): nunca javascript: u otros esquemas.
     .filter((r) => r.atajo && /^(\/(?!\/)|https?:\/\/)/i.test(r.destino))
     .map((r) => ({ params: { atajo: r.atajo }, props: { destino: r.destino } }));
