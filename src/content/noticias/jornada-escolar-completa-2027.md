@@ -12,7 +12,7 @@ resumen: "Matrículas abiertas 2027. Extensión de jornada de Prekínder a 8° B
 
 | Nivel | Lunes a jueves | Viernes |
 |---|---|---|
-| Prekínder y Kínder | 08:00 a 15:25 hrs | 08:00 a 13:45 hrs |
+| Prekínder y Kínder | 08:00 a 15:30 hrs | 08:00 a 13:25 hrs |
 | 1° a 4° Básico | 08:00 a 15:15 hrs | 08:00 a 13:00 hrs |
 | 5° a 8° Básico | 08:15 a 15:30 hrs | 08:15 a 13:15 hrs |
 
@@ -23,7 +23,7 @@ De 5° a 8° Básico, las clases serán en las dependencias de Cuarto Centenario
 - **Desayuno y almuerzo:** alimentación JUNAEB balanceada, preparada cada día en el colegio.
 - **Talleres extracurriculares:** distintos para cada curso.
 - **Bus de acercamiento gratuito:** se postula en el colegio.
-- **Set de útiles escolares** de regalo.
+- **Set de útiles escolares** de regalo, de Prekínder a 1° Básico.
 
 ### Equipo multidisciplinario
 
@@ -43,4 +43,4 @@ Habla con nuestro equipo en tu población o ven al colegio:
 
 [Ver el proceso de Admisión 2027](/admision/)
 
-<img src="/uploads/2026/12/extension-de-jornada-2027-flyer.webp" alt="Volante del Colegio Marina de Chile: extensión de jornada de Prekínder a 8° Básico, con horarios por nivel, matrículas abiertas 2027" width="480" loading="lazy" />
+<img src="/uploads/2026/12/extension-de-jornada-2027-volante.webp" alt="Volante del Colegio Marina de Chile: extensión de jornada de Prekínder a 8° Básico, con horarios por nivel, matrículas abiertas 2027" width="480" loading="lazy" />
