@@ -35,12 +35,9 @@ Matemática sube 17 puntos respecto de 2023 y Lectura se mantiene. El desafío e
 
 ### Categoría de Desempeño 2026: Medio
 
-La Categoría de Desempeño es una evaluación integral del colegio: considera los resultados de aprendizaje, los indicadores de desarrollo personal y social, y el contexto de los estudiantes. Tanto Enseñanza Básica como Enseñanza Media están en categoría **Medio**.
+El colegio está en categoría **Medio** en Enseñanza Básica y en Enseñanza Media.
 
-| Indicador | Enseñanza Básica | Enseñanza Media |
-|---|---|---|
-| Progreso SIMCE | 100 puntos (50 en 2020) | 50 puntos (50 en 2020) |
-| Equidad de género | 100 puntos (100 en 2020) | 100 puntos (100 en 2020) |
+[Leer la noticia sobre la Categoría de Desempeño](/categoria-de-desempeno-2026/)
 
 ### En qué seguimos trabajando
 
