@@ -4,17 +4,17 @@ titulo: "Lista de Útiles"
 
 Descarga la lista de útiles según el curso del estudiante.
 
-[Pre Kínder](/uploads/2025/01/PreKinder.pdf)
+[Pre Kínder 2027](/uploads/2026/12/Lista-de-materiales-2027-Prekinder.pdf)
 
-[Kínder](/uploads/2025/01/Kinder.pdf)
+[Kínder 2027](/uploads/2026/12/Lista-de-materiales-2027-Kinder.pdf)
 
-[1° Básico](/uploads/2025/01/1oBasico.pdf)
+[1° Básico 2027](/uploads/2026/12/Lista-de-materiales-2027-1-Basico.pdf)
 
-[2° Básico](/uploads/2025/01/2oBasico.pdf)
+[2° Básico 2027](/uploads/2026/12/Lista-de-materiales-2027-2-Basico.pdf)
 
-[3° Básico](/uploads/2025/01/3oBasico.pdf)
+[3° Básico 2027](/uploads/2026/12/Lista-de-materiales-2027-3-Basico.pdf)
 
-[4° Básico](/uploads/2025/01/4oBasico.pdf)
+[4° Básico 2027](/uploads/2026/12/Lista-de-materiales-2027-4-Basico.pdf)
 
 [5° Básico](/uploads/2025/01/5oBasico.pdf)
 
