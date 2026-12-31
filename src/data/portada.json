@@ -2,6 +2,10 @@
   "carrusel": [
     {
       "tipo": "noticia",
+      "noticia": "jornada-escolar-completa-2027.md"
+    },
+    {
+      "tipo": "noticia",
       "noticia": "listas-de-materiales-2027.md"
     },
     {
@@ -11,10 +15,6 @@
     {
       "tipo": "pagina",
       "pagina": "cifras-y-resultados.md"
-    },
-    {
-      "tipo": "pagina",
-      "pagina": "talleres-extraescolares.md"
     },
     {
       "tipo": "noticia",
