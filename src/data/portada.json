@@ -23,11 +23,9 @@
   ],
   "tarjetas": [
     {
-      "tipo": "enlace",
-      "noticia": "circular-18-2026.md",
-      "enlace": "https://colegiomarinadechile.github.io/programa/",
-      "titulo": "Programa Licenciatura 2028",
-      "imagen": "/uploads/Captura de pantalla 2026-11-23 a la(s) 08.23.18.png"
+      "tipo": "noticia",
+      "noticia": "listas-de-materiales-2027.md",
+      "titulo": "Listas de materiales 2027"
     },
     {
       "tipo": "pagina",
