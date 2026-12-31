@@ -1,6 +1,10 @@
 {
   "carrusel": [
     {
+      "tipo": "noticia",
+      "noticia": "listas-de-materiales-2027.md"
+    },
+    {
       "tipo": "pagina",
       "pagina": "por-que-elegirnos.md"
     },
